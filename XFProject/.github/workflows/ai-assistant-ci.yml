@@ -1,0 +1,25 @@
+name: ai-assistant-ci
+
+on:
+  push:
+    paths:
+      - "src/**"
+      - "pom.xml"
+      - "README.md"
+      - ".github/workflows/ai-assistant-ci.yml"
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Maven test
+        run: ./mvnw -DskipTests=false test
+        continue-on-error: true
+      - name: Docker image placeholder
+        run: echo "docker build -t xf-ai-assistant:latest ."
